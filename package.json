@@ -2,6 +2,7 @@
   "name": "solana-ekza-compute-devnet",
   "version": "0.1.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
