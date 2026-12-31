@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { parseReport, delta } from "../cli/period.mjs";
+import { parseReport, delta, confirmation } from "../cli/period.mjs";
 
 const source = JSON.parse(readFileSync(new URL("../examples/kitten.json", import.meta.url)));
 const report = parseReport(source);
@@ -46,4 +46,29 @@ test("a single operator and a zero-activity period reconcile", () => {
     operators: [{ operator: "owner-b", net: 900, count: 1 }],
   };
   assert.deepEqual(delta(parseReport(b), budget), { first: 0, second: 900, treasury: 100, gross: 1000 });
+});
+
+test("reconciliation ties the rebate to a closed matching deposit", () => {
+  const b = { ...budget, paid: report.counts };
+  const open = confirmation(report, b);
+  assert.equal(open.reserved, source.remaining);
+  assert.equal(open.returned, 0);
+  assert.equal(open.period, source.period);
+  const closed = confirmation(report, { ...b, closed: true });
+  assert.equal(closed.returned, source.remaining);
+  assert.equal(closed.reserved, 0);
+  assert.equal(
+    closed.operators.reduce((n, o) => n + o.net, closed.fee + closed.returned),
+    source.funded
+  );
+  for (const change of [{ period: Buffer.alloc(16) }, { paid: [1, 2] }, { funded: 2000 }])
+    assert.throws(() => confirmation(report, { ...b, ...change }));
+});
+
+test("reconciliation rejects unexpected recipient order", async () => {
+  const { destinations, verifyDestinations } = await import("../cli/client.mjs");
+  verifyDestinations({ destinations });
+  assert.throws(() => verifyDestinations({ destinations: [...destinations].reverse() }));
+  assert.throws(() => verifyDestinations(null));
+  assert.throws(() => verifyDestinations({ destinations: [] }));
 });

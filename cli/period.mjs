@@ -37,3 +37,22 @@ export function delta(report, state) {
   const [a, b] = diff;
   return { first: a * 900, second: b * 900, treasury: (a + b) * 100, gross: (a + b) * 1000 };
 }
+
+// Compare with a verified budget even after expiry. Only the original allowance
+// is accounted for here. Unsolicited tokens sent to the vault are excluded.
+export function confirmation(report, b) {
+  assert.ok(b.period.equals(report.period) && b.funded === report.funded, "Unrelated deposit");
+  assert.deepEqual(b.paid, report.counts, "Unsettled or conflicting counts");
+  const paid = (b.paid[0] + b.paid[1]) * 1000;
+  return {
+    period: report.period
+      .toString("hex")
+      .replace(/^(........)(....)(....)(....)(............)$/, "$1-$2-$3-$4-$5"),
+    closed: b.closed,
+    funded: b.funded,
+    operators: b.paid.map((count, i) => ({ operator: ["owner-a", "owner-b"][i], count, net: count * 900 })),
+    fee: paid / 10,
+    returned: b.closed ? b.funded - paid : 0,
+    reserved: b.closed ? 0 : b.funded - paid,
+  };
+}

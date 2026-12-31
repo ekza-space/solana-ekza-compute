@@ -26,12 +26,33 @@ export const key = (name) =>
     Uint8Array.from(JSON.parse(readFileSync(join(process.env.KITTEN_TEST_KEYS, name + ".json"), "utf8")))
   );
 export const ata = (owner) => getAssociatedTokenAddressSync(mint, owner, true);
+const treasury = new PublicKey("4K9BRBb96bVdWDYSYaADcg88sbc63ejZRf9qjg7FE3uT");
+export const recipients = [
+  new PublicKey("4sTQKVgprQi7hc3UVmx6Fvh7CqtTpzX9Dw7iVMNxfGXu"),
+  new PublicKey("6FMXzPXfA6ApEMoiCPdqSpAWY4GrTgBgbG1H1VgsiBpv"),
+  treasury,
+];
+export const destinations = recipients.map(ata);
+
+export function verifyDestinations(b) {
+  assert.ok(
+    b &&
+      b.destinations.length === destinations.length &&
+      b.destinations.every((v, i) => v.equals(destinations[i])),
+    "Unknown payout routes"
+  );
+  if (network === "devnet") {
+    assert.equal(b.owner.toBase58(), "8u6J7PnXwED351VzwWqcmuvhCP5iLhXibj2s5sgerNEy");
+    assert.equal(b.crank.toBase58(), "8NzHVoQg957VbZvT8CjQTsTfWS8AtghstyQVjVnjZNpM");
+  }
+}
+
 export const createAta = (payer, owner) =>
   createAssociatedTokenAccountIdempotentInstruction(payer, ata(owner), owner, mint);
 
-export async function connect() {
+export async function connect(commitment = "confirmed") {
   const url = network === "devnet" ? "https://api.devnet.solana.com" : "http://127.0.0.1:18899";
-  const c = new Connection(url, { commitment: "confirmed", disableRetryOnRateLimit: false });
+  const c = new Connection(url, { commitment, disableRetryOnRateLimit: false });
   const genesis = await c.getGenesisHash();
   if (network === "devnet") assert.equal(genesis, devnetGenesis);
   else assert.ok(genesis !== devnetGenesis && !genesis.startsWith("5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"));
@@ -148,6 +169,7 @@ export async function send(c, signers, instructions) {
 
 export async function crank(c, delegate, b, report, apply) {
   assert.ok(b && b.crank.equals(delegate.publicKey), "Unrecognized delegation");
+  verifyDestinations(b);
   const next = delta(report, b);
   if (!next.gross || !apply) return { ...next, submitted: false };
   const signature = await send(c, [delegate], [settle(b, report.counts)]);

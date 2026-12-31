@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
+import { SystemProgram, Transaction } from "@solana/web3.js";
 import {
   TOKEN_PROGRAM_ID,
   MINT_SIZE,
@@ -13,6 +13,8 @@ import {
 import { readReport, delta } from "./period.mjs";
 import {
   mint,
+  recipients,
+  destinations,
   network,
   key,
   connect,
@@ -37,13 +39,6 @@ if (network === "devnet")
     "8u6J7PnXwED351VzwWqcmuvhCP5iLhXibj2s5sgerNEy",
     "Use only the dedicated demo payer"
   );
-const treasury = new PublicKey("4K9BRBb96bVdWDYSYaADcg88sbc63ejZRf9qjg7FE3uT");
-const recipients = [
-  new PublicKey("4sTQKVgprQi7hc3UVmx6Fvh7CqtTpzX9Dw7iVMNxfGXu"),
-  new PublicKey("6FMXzPXfA6ApEMoiCPdqSpAWY4GrTgBgbG1H1VgsiBpv"),
-  treasury,
-];
-const destinations = recipients.map(ata);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function bootstrap(delegate) {
   if (!(await c.getAccountInfo(mint))) {
