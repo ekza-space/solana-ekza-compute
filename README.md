@@ -1,8 +1,39 @@
-# Ekza Compute · Orbit Kitten on Solana
+# Ekza Compute · Solana Devnet
 
-Devnet experiment for settling metered [Ekza Space](https://github.com/ekza-space/space) replies. The program accepts a single six-decimal demo mint with no mint or freeze authority. The asset has no cash value. The separate donation experiment below uses a different, non-transferable test mint. No mainnet support or automatic payments.
+**v0.1.0 · Experimental · [Apache 2.0](LICENSE)** &nbsp; [Quickstart](docs/start.md) · [Инструкция на русском](docs/start.ru.md) · [Risks & privacy](docs/participation.md) · [Contribute](CONTRIBUTING.md)
 
-[Economy and rollout plan (RU)](docs/economy.md)
+Ekza Compute explores how community GPUs could serve characters in [Ekza Space](https://github.com/ekza-space/space). Start with Orbit Kitten. Follow an answer from a GPU to a chat message, see which operator gets credit, and check the totals on Solana.
+
+> **Devnet only. Participate at your own risk.** Test assets have no cash value. No deposits of real funds, guaranteed rewards, future token claims or public paid GPU pool. The reward trial is closed. Review the [participation notice](docs/participation.md) before connecting.
+
+**Dependency notice.** Review [known npm findings and safeguards](SECURITY.md). The CLI runs with native addons disabled. A pure JavaScript fallback warning is expected.
+
+### Verify in a terminal
+
+Use Git and Node.js 24. No account, wallet, GPU, Docker, tokens or local validator required.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/ekza-space/solana-ekza-compute.git
+cd solana-ekza-compute
+npm ci --ignore-scripts
+npm run check:devnet
+```
+
+Look for two closed budgets with zero reserved, then `issuanceClosed: true` in the reward result. Verification reads the [public deployment](https://explorer.solana.com/address/2WS5iR7FLBkU2Z1qJeCP561tijdhbeTYGtwtrLyN4Jjv?cluster=devnet). [Download release evidence](https://github.com/ekza-space/solana-ekza-compute/releases/tag/v0.1.0) if RPC is unavailable.
+
+| I want to… | Start here |
+| --- | --- |
+| Connect a Hub account to a test wallet | [Optional local pairing](docs/start.md#link-a-wallet) with `npm run connect`. One message signature. No transaction. |
+| Try a GPU mode | [Run the Space pilot](docs/start.md#run-a-gpu-pilot) with simulated workers or local Ollama. |
+| Build an integration | [Protocol and trust boundaries](docs/protocol.md) · [Economy plan in Russian](docs/economy.md) |
+| Help improve the protocol | [Reproduce a result or propose a change](CONTRIBUTING.md) |
+
+## From a message to a receipt
+
+1. **Space** receives a question. Guide handles common directions locally and uses Kepos for conversation.
+2. **Compute** assigns the work. The isolated PostgreSQL journal records retries and the winning reply. A local pilot exports an aggregate with no chat text.
+3. **The crank** compares reviewed totals with the budget and submits only the outstanding difference. This release replays sealed examples. It has no connection to live chat billing.
+4. **Solana** records payments in a six-decimal demo asset. An independent Token-2022 experiment recorded two non-transferable donation rewards. The [public verifier](cli/verify-devnet.mjs) needs no signer.
 
 ## GPU modes and test rewards
 

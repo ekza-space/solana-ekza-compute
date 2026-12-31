@@ -6,13 +6,14 @@
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
-    "connect": "node cli/connect.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "rewards": "node cli/rewards.mjs",
-    "verify:devnet": "node cli/verify-devnet.mjs --devnet",
-    "crank": "node cli/crank.mjs",
-    "reconcile": "node cli/reconcile.mjs",
-    "demo": "node cli/demo.mjs"
+    "connect": "node --no-addons cli/connect.mjs",
+    "check:devnet": "node --no-addons cli/verify-devnet.mjs --devnet && node --no-addons cli/rewards.mjs --devnet --verify",
+    "test": "node --no-addons --test tests/*.test.mjs",
+    "rewards": "node --no-addons cli/rewards.mjs",
+    "verify:devnet": "node --no-addons cli/verify-devnet.mjs --devnet",
+    "crank": "node --no-addons cli/crank.mjs",
+    "reconcile": "node --no-addons cli/reconcile.mjs",
+    "demo": "node --no-addons cli/demo.mjs"
   },
   "dependencies": {
     "@solana/spl-token": "0.4.15",
