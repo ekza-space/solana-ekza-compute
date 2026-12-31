@@ -1,0 +1,36 @@
+{
+  "network": "devnet",
+  "mint": "4bpzHSeknvJ5bTtyyWavLJp6rVifpVqhvNbcCrCQhRBJ",
+  "decimals": 2,
+  "cap": 200,
+  "reports": "d8b593a4637a8bac23112a46d70847217440547b0537ca45a299a8afef5bd365",
+  "supply": 200,
+  "balances": [
+    100,
+    0,
+    100
+  ],
+  "nonTransferable": true,
+  "issuanceClosed": true,
+  "commitment": "finalized",
+  "transactions": [
+    {
+      "period": "8c6b9c47-f6cc-41e9-b7a1-49a1f362f19b",
+      "signature": "4cV7Ta6wxBLQNDBqTH8EYRLJuULKhmmCvhJ1M5F9Bf28FLvBZMxYcbSBni8VkTgNPzxZSexRmdxDhHMAxZcGs2Wo",
+      "slot": 539227621,
+      "feeLamports": 5000,
+      "retainedLamports": 2322650,
+      "operator": 50,
+      "creator": 50
+    },
+    {
+      "period": "ab51b5cf-0e27-440d-82e1-0908953ecc2e",
+      "signature": "3hhoJt3L8ErvchjhRYA5G9p73Qsmk9X3gdDNxhbADZj1PxqxwsMbch87uxKjRCumeh4qZY2VdGuunDfyFF15JeBc",
+      "slot": 539227640,
+      "feeLamports": 5000,
+      "retainedLamports": 0,
+      "operator": 50,
+      "creator": 50
+    }
+  ]
+}

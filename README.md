@@ -1,8 +1,28 @@
 # Ekza Compute · Orbit Kitten on Solana
 
-Devnet experiment for settling metered [Ekza Space](https://github.com/ekza-space/space) replies. The program accepts a single six-decimal demo mint with no mint or freeze authority. The asset has no cash value. No mainnet support, rewards or automatic payments.
+Devnet experiment for settling metered [Ekza Space](https://github.com/ekza-space/space) replies. The program accepts a single six-decimal demo mint with no mint or freeze authority. The asset has no cash value. The separate donation experiment below uses a different, non-transferable test mint. No mainnet support or automatic payments.
 
 [Economy and rollout plan (RU)](docs/economy.md)
+
+## GPU modes and test rewards
+
+| Mode | Work | Sponsor | Operator and creator |
+| --- | --- | --- | --- |
+| Personal | Local owner only | No deposit | No commission or rewards |
+| Commercial | Published Kitten replies | 1,000 payment base units per reply | 900 to the operator, 100 to Ekza. No reward mint in this trial |
+| Donation | Published Kitten replies acknowledged by the originating guest | Free | 0.50 test tokens each per accepted contribution, no payment or commission |
+
+The Space pilot chooses one mode for the entire pool before any jobs start. It uses a temporary database. The donation SQL has no balances or payment accounts. The public crank accepts only its original commercial format. The [reward command](cli/rewards.mjs) pins the two [reviewed donation reports](examples/donation.json) by digest. Node registration, elapsed time, private use and repeated acknowledgments do not earn rewards.
+
+### Two finalized reward batches
+
+[Devnet reward mint](https://explorer.solana.com/address/4bpzHSeknvJ5bTtyyWavLJp6rVifpVqhvNbcCrCQhRBJ?cluster=devnet) · [Receipts and fees](deployments/donation.json) · [First mint](https://explorer.solana.com/tx/4cV7Ta6wxBLQNDBqTH8EYRLJuULKhmmCvhJ1M5F9Bf28FLvBZMxYcbSBni8VkTgNPzxZSexRmdxDhHMAxZcGs2Wo?cluster=devnet) · [Second mint and authority revocation](https://explorer.solana.com/tx/3hhoJt3L8ErvchjhRYA5G9p73Qsmk9X3gdDNxhbADZj1PxqxwsMbch87uxKjRCumeh4qZY2VdGuunDfyFF15JeBc?cluster=devnet)
+
+Two local Gemma 3 4B runs on the same GPU each produced one acknowledged response with a scripted guest. The first transaction created a [Token-2022 non-transferable mint](https://solana.com/docs/tokens/extensions/non-transferrable-tokens) at a deterministic address and issued the first pair of rewards. The second issued the last pair and [revoked mint authority](https://solana.com/docs/tokens/basics/set-authority). The balances in the manifest use two decimals. Operator A received 100 base units, operator B received zero, and the test account representing studio-1 received 100. Total supply reached 2.00 demo tokens. The transactions cost 10,000 lamports in fees and retained 2,322,650 lamports in accounts. The payment program and its mint were unchanged.
+
+After `npm ci --ignore-scripts`, run `npm run rewards -- --devnet --verify` to read finalized balances, non-transferability and authority status without a signer. The command stops on any discrepancy, including a burn. It never makes up a shortfall. No exchange, cash value or entitlement to another token is implied.
+
+This is a closed demonstration. The issuer controlled the test mint between transactions. The two-token cap was enforced by the trusted client during that interval. The chain enforces the final revocation. A repeated first transaction cannot recreate the mint, and a repeated second transaction lacks authority. Replaying the completed command submits nothing. A continuing program would need an independent mint authority controlled by a program, a bounded issuance schedule, durable period counters, review of demand and abuse controls. The local reports alone cannot prove independent demand.
 
 ## Verified Devnet runs · 31 December 2026
 
@@ -21,6 +41,7 @@ To verify without a wallet, use Node 24 and run the following in a fresh checkou
 npm ci --ignore-scripts
 npm test
 npm run verify:devnet
+npm run rewards -- --devnet --verify
 ```
 
 The check compares the finalized program bytes, deployment slot, mint settings, recipient accounts, published counts and returned allowance to the fixtures. It requires the public Devnet RPC and the original deployment. The transaction signatures in the manifest allow independent inspection of transfers. The tests do not attest the origin of work or demonstrate market demand.
