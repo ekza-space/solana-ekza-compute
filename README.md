@@ -2,6 +2,8 @@
 
 Devnet experiment for settling metered [Ekza Space](https://github.com/ekza-space/space) replies. The program accepts a single six-decimal demo mint with no mint or freeze authority. The asset has no cash value. No mainnet support, rewards or automatic payments.
 
+[Economy and rollout plan (RU)](docs/economy.md)
+
 ## What the program enforces
 
 - `open(period, units, lifetime)` requires the sponsor and the delegated crank. The sponsor locks at most 5,000,000 base units for 30–3,600 seconds. The PDA uses the sponsor and a unique 16-byte period. Two operator token accounts and one treasury token account are fixed for the period.
