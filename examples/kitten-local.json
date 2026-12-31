@@ -1,0 +1,15 @@
+{
+  "fee": 100,
+  "agent": "orbit-kitten",
+  "format": "ekza.kitten.shadow/v1",
+  "funded": 5000000,
+  "period": "4e074ad7-6e9f-4322-b70b-8c37cedacd5d",
+  "operators": [
+    {
+      "net": 900,
+      "count": 1,
+      "operator": "owner-a"
+    }
+  ],
+  "remaining": 4999000
+}

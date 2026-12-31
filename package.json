@@ -6,6 +6,7 @@
   "engines": { "node": ">=24" },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "verify:devnet": "node cli/verify-devnet.mjs --devnet",
     "crank": "node cli/crank.mjs",
     "reconcile": "node cli/reconcile.mjs",
     "demo": "node cli/demo.mjs"

@@ -1,0 +1,73 @@
+{
+  "network": "devnet",
+  "slot": 539215003,
+  "source": "ccd9a655417f4b42e96b03ba2b776a1fc7828a06",
+  "architecture": "sbpfv3",
+  "length": 147664,
+  "sha256": "61ce771c5493cd6d4193150da97e1dee3eb45d930fb49a3575629949f6105b5d",
+  "program": "2WS5iR7FLBkU2Z1qJeCP561tijdhbeTYGtwtrLyN4Jjv",
+  "mint": "mRpoNWtV6w3Wpp6v6SLH4SvWuwsHeW9nsZ2D6NPZ1Vf",
+  "deployment": "53QRJmEXxoAj8DmTbJroQF1Jh2GuQsNPBHqJimRgVGjJx4jfXDQtwAPDLDYxtu9DhH1gaaRGwDBrdVNVRVLzjKLj",
+  "programRentLamports": 381102575,
+  "retainedLamportsPerPeriod": 952750,
+  "runs": [
+    {
+      "report": "examples/kitten-local.json",
+      "budget": "JCNFB5hxfTZjrNuV6yJibty14SgGb9QMuPjDFxjtzAwE",
+      "commitment": "finalized",
+      "closed": true,
+      "returned": 4999000,
+      "transactions": {
+        "deposit": {
+          "signature": "4rKAJfRMXiMSih6y6DCCbNKFoAampaYHtTtehKWrJmMiJD4fowQnW94v9EuaY7tYMFFAwFnhdMkt6uUC9tmXCwCL",
+          "feeLamports": 10000,
+          "computeUnits": 32270
+        },
+        "settlement": {
+          "signature": "nQR7JKDdeXHXJBHsyn6hgzhnMkwARiJk2S9XX1vRYgpAqTmKBNnaSfSNBqnZqoPU3Cw955CCeXFof789C7tm36M",
+          "feeLamports": 5000,
+          "computeUnits": 13075
+        },
+        "replay": {
+          "signature": "4CAFkCs6Y9TH4ThqNf6gd4u6m9YuXENiw1vYtPn5fo7YQuT7548LEUpiEYwQQCsktiB9P4yxkQcaz4Jc9dfviB1h",
+          "feeLamports": 5000,
+          "computeUnits": 15370
+        },
+        "returned": {
+          "signature": "3ht1UcPJAcfkqZ4y2ZNf92EieuNGtdoqF7xcknunaHLXzC7sgT5f3VEACR4i3fo64b1svTyv7NhspTum881u4YMh",
+          "feeLamports": 5000,
+          "computeUnits": 10924
+        }
+      }
+    },
+    {
+      "report": "examples/kitten.json",
+      "budget": "6P6vuWTpTa9VJ53NQFfoeAsEt51UDJmGNUbUz1eLjAdM",
+      "commitment": "finalized",
+      "closed": true,
+      "returned": 4997000,
+      "transactions": {
+        "deposit": {
+          "signature": "3FKub77Hmf7qWQtmpaxw4knyovva36m3EEHsNNTo7q6vYmitzh2KmDEys4eNEBH8do22gduagfBzE4X6xosAoS3A",
+          "feeLamports": 10000,
+          "computeUnits": 35270
+        },
+        "settlement": {
+          "signature": "sxGaN9m1G873R3X9jEvyQoVWjQVdP9jxUWXM6CuuK4JHgxg8u3utEUbPo4tcNkCUen6PJH5PCKhW8etn7hsQwtd",
+          "feeLamports": 5000,
+          "computeUnits": 15770
+        },
+        "replay": {
+          "signature": "2trpQD8bH4nVaa9h1cqbW4Ki87FvhhxdKQCZk7vRxbmiYW16NizKGKRNaAagdjQdFzboW8y37KF87fVDqG9oEEM3",
+          "feeLamports": 5000,
+          "computeUnits": 15370
+        },
+        "returned": {
+          "signature": "62KkGsQMoi4hNyK3NxDKowmxVCdwEFBMTdfFvx8CBC9EoBEH6b1EvJs14WFammizjz12mBh6sUwU7DZEeRG2tUBB",
+          "feeLamports": 5000,
+          "computeUnits": 10924
+        }
+      }
+    }
+  ]
+}

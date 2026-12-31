@@ -6,6 +6,7 @@
 !package.json
 !package-lock.json
 !examples/kitten.json
+!examples/kitten-local.json
 !deployments/devnet.json
 .env*
 *.key
