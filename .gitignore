@@ -1,0 +1,14 @@
+/target/
+/node_modules/
+/.anchor/
+/test-ledger/
+*.json
+!package.json
+!package-lock.json
+!examples/kitten.json
+!deployments/devnet.json
+.env*
+*.key
+*.pem
+*.log
+.DS_Store

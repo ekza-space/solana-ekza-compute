@@ -1,0 +1,34 @@
+[package]
+name = "ekza-compute"
+version = "0.1.0"
+edition = "2021"
+publish = false
+rust-version = "1.89"
+
+[lib]
+crate-type = ["cdylib"]
+name = "ekza_compute"
+
+[features]
+default = ["no-idl"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=0.32.1"
+anchor-spl = { version = "=0.32.1", default-features = false, features = ["token"] }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+incremental = false
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
