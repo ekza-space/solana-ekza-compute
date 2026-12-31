@@ -1,0 +1,26 @@
+[
+  {
+    "agent": "orbit-kitten",
+    "format": "ekza.kitten.donation/v1",
+    "period": "8c6b9c47-f6cc-41e9-b7a1-49a1f362f19b",
+    "creator": "studio-1",
+    "operators": [
+      {
+        "count": 1,
+        "operator": "owner-a"
+      }
+    ]
+  },
+  {
+    "agent": "orbit-kitten",
+    "format": "ekza.kitten.donation/v1",
+    "period": "ab51b5cf-0e27-440d-82e1-0908953ecc2e",
+    "creator": "studio-1",
+    "operators": [
+      {
+        "count": 1,
+        "operator": "owner-a"
+      }
+    ]
+  }
+]

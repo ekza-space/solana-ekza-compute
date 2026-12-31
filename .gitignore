@@ -7,6 +7,8 @@
 !package-lock.json
 !examples/kitten.json
 !examples/kitten-local.json
+!examples/donation.json
+!deployments/donation.json
 !deployments/devnet.json
 .env*
 *.key
