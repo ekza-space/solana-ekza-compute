@@ -6,6 +6,7 @@
   "type": "module",
   "engines": { "node": ">=24" },
   "scripts": {
+    "connect": "node cli/connect.mjs",
     "test": "node --test tests/*.test.mjs",
     "rewards": "node cli/rewards.mjs",
     "verify:devnet": "node cli/verify-devnet.mjs --devnet",

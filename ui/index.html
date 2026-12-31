@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ekza Compute · Devnet</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>ekza <span>Compute</span></strong
+      ><button id="lang">RU</button>
+    </header>
+    <main>
+      <div class="field" aria-hidden="true">
+        <div class="star"></div>
+        <i></i><i></i><i></i>
+      </div>
+      <p class="caps">
+        <b></b> Solana Devnet &nbsp; / &nbsp;
+        <span data-en="Local preview" data-ru="Локально"></span>
+      </p>
+      <h1 id="title"></h1>
+      <p id="lead"></p>
+      <section id="initial" hidden>
+        <label
+          ><input type="checkbox" id="consent" /><span
+            data-en="I understand this is experimental. I use it at my own risk. Test tokens have no cash value. No payouts or future tokens are promised."
+            data-ru="Я понимаю, что это эксперимент, и участвую на свой риск. У тестовых токенов нет денежной стоимости. Нет обещаний выплат и будущих токенов."
+          ></span
+        ></label>
+        <button
+          class="primary"
+          id="start"
+          disabled
+          data-en="Connect Ekza Hub"
+          data-ru="Подключить Ekza Hub"
+        ></button>
+      </section>
+      <section id="pending" hidden>
+        <output id="code"></output>
+        <a
+          class="primary"
+          id="approve"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-en="Approve in Hub ↗"
+          data-ru="Подтвердить в Hub ↗"
+        ></a>
+      </section>
+      <section id="wallet" hidden>
+        <output id="person"></output>
+        <button
+          id="sign"
+          class="primary"
+          data-en="Sign message in Phantom"
+          data-ru="Подписать сообщение в Phantom"
+        ></button>
+      </section>
+      <section id="linked" hidden>
+        <output id="address"></output>
+        <button id="unlink" data-en="Remove local link" data-ru="Удалить локальную связь"></button>
+      </section>
+      <p id="feedback" aria-live="polite"></p>
+      <p
+        class="note"
+        data-en="Use a separate test wallet. Never enter a seed phrase or approve a transaction. You can verify Devnet without signing in."
+        data-ru="Используйте отдельный тестовый кошелёк. Не вводите seed-фразу и не подтверждайте транзакции. Проверять Devnet можно без входа."
+      ></p>
+    </main>
+    <footer>
+      <a
+        href="https://github.com/ekza-space/solana-ekza-compute/blob/v0.1.0/docs/participation.md"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="Risks & privacy ↗"
+        data-ru="Риски и данные ↗"
+      ></a
+      ><a href="https://github.com/ekza-space/solana-ekza-compute" target="_blank" rel="noopener noreferrer"
+        >GitHub ↗</a
+      >
+    </footer>
+  </body>
+</html>
